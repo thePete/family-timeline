@@ -8,7 +8,7 @@ main{width:100%;max-width:400px}h1{font-weight:300;font-size:clamp(27px,7.4vw,32
 <script>
 const $=i=>document.getElementById(i),S='family-timeline-key',b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store={get(){try{return localStorage.getItem(S)}catch{}},set(v){try{v?localStorage.setItem(S,v):localStorage.removeItem(S)}catch{}}};
-const PAGE='f/291db1cb28fe335511b3.bin',base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+const PAGE='f/f6721ff74c516e54f95a.bin',base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 const get=async n=>{for(let t=0;;t++)try{const r=await fetch(base+n);if(!r.ok)throw Error('net');return await r.arrayBuffer()}catch(e){if(t>1)throw Error('net');await new Promise(r=>setTimeout(r,800*(t+1)))}};
 const first=get(PAGE);first.catch(()=>{});
 const open_=async raw=>{const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const dec=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
